@@ -1,0 +1,47 @@
+load_balancer:
+  type: 'application'
+  listeners:
+    - protocol: 'HTTP'
+      port: '80'
+    - protocol: 'HTTPS'
+      port: '443'
+  target_group:
+    health_check:
+      path: '/health'
+      interval: 30
+      timeout: 5
+    targets:
+      - 'autoscale_group'
+auto_scaling:
+  min_size: 2
+  max_size: 10
+  desired_capacity: 4
+  scaling_policies:
+    - policy_name: 'scale_up'
+      adjustment_type: 'ChangeInCapacity'
+      scaling_adjustment: 1
+      cooldown: 300
+    - policy_name: 'scale_down'
+      adjustment_type: 'ChangeInCapacity'
+      scaling_adjustment: -1
+      cooldown: 300
+monitoring:
+  services:
+    - 'AWS CloudWatch'
+  metrics:
+    - 'CPUUtilization'
+    - 'RequestCount'
+    - 'Latency'
+performance_testing:
+  tool: 'k6'
+  scenarios:
+    - name: 'load_test'
+      executor: 'ramping-vus'
+      startVUs: 0
+      stages:
+        - duration: '10m'
+          target: 100
+        - duration: '20m'
+          target: 200
+        - duration: '10m'
+          target: 0

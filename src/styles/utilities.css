@@ -1,0 +1,44 @@
+/* Utility styles */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.text-center {
+  @apply text-center;
+}
+
+.hidden {
+  @apply hidden;
+}
+
+.visible {
+  @apply visible;
+}
+
+.block {
+  @apply block;
+}
+
+.inline-block {
+  @apply inline-block;
+}
+
+.max-w-sm {
+  @apply max-w-sm;
+}
+
+.max-w-md {
+  @apply max-w-md;
+}
+
+.max-w-lg {
+  @apply max-w-lg;
+}
+
+.p-4 {
+  @apply p-4;
+}
+
+.m-4 {
+  @apply m-4;
+}

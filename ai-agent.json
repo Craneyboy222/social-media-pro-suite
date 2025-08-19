@@ -1,0 +1,12 @@
+{
+  "contentModeration": {
+    "enabled": true,
+    "model": "custom-moderation-model",
+    "threshold": 0.7
+  },
+  "recommendationSystem": {
+    "enabled": true,
+    "model": "collaborative-filtering",
+    "updateFrequency": "daily"
+  }
+}

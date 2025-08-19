@@ -1,0 +1,41 @@
+/* Component styles */
+.navbar {
+  @apply flex items-center justify-between p-4 bg-white shadow-md;
+}
+
+.nav-link {
+  @apply text-gray-700 hover:text-gray-900;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-md p-6;
+}
+
+.card-header {
+  @apply font-bold text-lg;
+}
+
+.card-body {
+  @apply text-gray-800;
+}
+
+.button-primary {
+  @apply bg-blue-600 text-white font-bold py-2 px-4 rounded;
+  transition: background-color 0.2s;
+}
+
+.button-primary:hover {
+  @apply bg-blue-700;
+}
+
+.input {
+  @apply border border-gray-300 rounded-md py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+.modal {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg p-6 shadow-lg max-w-md w-full;
+}

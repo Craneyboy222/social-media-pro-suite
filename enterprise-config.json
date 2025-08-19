@@ -1,0 +1,12 @@
+{
+  "privacy": {
+    "defaultVisibility": "friends",
+    "encryption": true
+  },
+  "ecommerce": {
+    "transactionFeePercentage": 5
+  },
+  "analytics": {
+    "enable": true
+  }
+}
